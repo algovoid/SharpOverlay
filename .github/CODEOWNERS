@@ -1,0 +1,24 @@
+# Lines starting with '#' are comments.
+# Each line is a file pattern followed by one or more owners.
+
+# These owners will be the default owners for everything in the repo.
+*       @[ORG_NAME]/core-team
+
+# Order is important. The last matching pattern takes the most precedence.
+
+# The `.github` directory
+/.github/ @[ORG_NAME]/devops-team
+
+# Documentation files
+/docs/* @[ORG_NAME]/docs-maintainers
+README.md @[ORG_NAME]/docs-maintainers
+CONTRIBUTING.md @[ORG_NAME]/docs-maintainers
+
+# Source code
+/src/ @[ORG_NAME]/core-team @[ORG_NAME]/contributors
+/tests/ @[ORG_NAME]/core-team @[ORG_NAME]/qa-team
+
+# Build and configuration files
+Makefile @[ORG_NAME]/devops-team
+.editorconfig @[ORG_NAME]/devops-team
+.gitignore @[ORG_NAME]/devops-team
