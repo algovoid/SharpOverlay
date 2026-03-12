@@ -1,0 +1,72 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - "v*" # Push events to matching v*, i.e. v1.0, v20.15.10
+
+permissions:
+  contents: write # Needed to create a release
+  packages: write # Needed to publish to GitHub Packages (or other registries)
+  pull-requests: write # For auto-generating release notes
+
+jobs:
+  build-and-release:
+    name: Create Release and Publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # Needed for auto-generated release notes
+
+      - name: Setup Node.js (Example)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://registry.npmjs.org"
+          cache: "npm" # or yarn
+
+      - name: Install dependencies
+        run: npm ci # or yarn install --frozen-lockfile
+
+      - name: Build project
+        run: npm run build --if-present
+
+      - name: Run tests (sanity check)
+        run: npm test
+
+      - name: Generate Release Notes
+        id: release_notes
+        run: |
+          # Extract version from tag
+          VERSION=${GITHUB_REF#refs/tags/}
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          # You can generate notes from CHANGELOG.md here or rely on GitHub's auto-generated notes
+          # For GitHub auto-generated, we leave it to the create-release action
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Release ${{ steps.release_notes.outputs.version }}
+          body_path: CHANGELOG.md # This will take the latest entry. Alternatively, use generate_release_notes: true
+          generate_release_notes: true # Auto-generate notes based on merged pull requests
+          draft: false
+          prerelease: false
+          files: |
+            dist/**/* # Attach build artifacts, if any
+            package.tgz
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Example: Publish to npm (uncomment and configure for your project)
+      # - name: Publish to npm
+      #   run: npm publish
+      #   env:
+      #     NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      # Example: Publish to GitHub Packages
+      # - name: Publish to GitHub Packages
+      #   run: npm publish --registry=https://npm.pkg.github.com
+      #   env:
+      #     NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
