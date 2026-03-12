@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or Discussion
+    url: https://github.com/[ORG_NAME]/[PROJECT_NAME]/discussions
+    about: Please ask and answer questions here.
+  - name: Security Vulnerability
+    url: https://github.com/[ORG_NAME]/[PROJECT_NAME]/security/policy
+    about: Please report security vulnerabilities here.
