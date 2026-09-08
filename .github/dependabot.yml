@@ -6,7 +6,7 @@
 version: 2
 updates:
   # Enable version updates for npm/yarn
-  - package-ecosystem: "npm"
+  - package-ecosystem: "dotnet-sdk"
     # Look for `package.json` and `lock` files in the `root` directory
     directory: "/"
     # Check the npm registry for updates every week
@@ -18,8 +18,8 @@ updates:
     # Specify labels for npm pull requests
     labels:
       - "dependencies"
-      - "npm"
-    # Allow up to 10 open pull requests for npm dependencies
+      - "nuget"
+    # Allow up to 10 open pull requests for nuget dependencies
     open-pull-requests-limit: 10
     # Group all minor and patch updates together
     groups:
