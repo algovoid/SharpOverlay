@@ -46,7 +46,7 @@ jobs:
           # For GitHub auto-generated, we leave it to the create-release action
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: Release ${{ steps.release_notes.outputs.version }}
           body_path: CHANGELOG.md # This will take the latest entry. Alternatively, use generate_release_notes: true
